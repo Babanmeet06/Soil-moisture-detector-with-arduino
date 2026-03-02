@@ -1,0 +1,41 @@
+// Soil Moisture Detector with Automatic Pump Control
+// Author: Meetism Amv
+
+const int moisturePin = A0;     // Soil moisture sensor connected to A0
+const int relayPin = 7;         // Relay module connected to digital pin 7
+
+int moistureValue = 0;
+int threshold = 500;            // Adjust this value as per your soil condition
+int iteration = 0;              // Counter for iterations
+
+void setup() {
+  Serial.begin(9600);           // Start Serial Monitor
+  pinMode(relayPin, OUTPUT);
+  digitalWrite(relayPin, HIGH); // Relay OFF initially (Active LOW relay)
+  
+  Serial.println("Soil Moisture Detection System Started");
+  Serial.println("--------------------------------------");
+}
+
+void loop() {
+
+  iteration++;   // Increase iteration count
+  
+  moistureValue = analogRead(moisturePin);   // Read sensor value
+  
+  Serial.print("Iteration: ");
+  Serial.print(iteration);
+  Serial.print(" | Moisture Value: ");
+  Serial.print(moistureValue);
+
+  if (moistureValue > threshold) {
+    digitalWrite(relayPin, LOW);   // Pump ON (Active LOW relay)
+    Serial.println(" | Pump Status: ON");
+  } 
+  else {
+    digitalWrite(relayPin, HIGH);  // Pump OFF
+    Serial.println(" | Pump Status: OFF");
+  }
+
+  delay(2000);   // 2 seconds delay between readings
+}
